@@ -102,6 +102,8 @@ A `secret` só é exibida em texto plano nesta resposta (criação) e na respost
 
 ### 5.2 `GET /api/v1/webhooks?customerId=...` — listar webhooks de um cliente
 
+Request: sem corpo; `customerId` (obrigatório) e `page`/`pageSize` (opcionais) via query string, ex. `GET /api/v1/webhooks?customerId=3fa85f64-5717-4562-b3fc-2c963f66afa6&page=1&pageSize=20`.
+
 Response `200 OK`:
 
 ```json
@@ -134,9 +136,13 @@ Response `200 OK`: mesmo formato do item de 5.2.
 
 ### 5.4 `DELETE /api/v1/webhooks/:id` — remover webhook
 
-Response: `204 No Content`.
+Request: sem corpo; `id` do webhook no path.
+
+Response: `204 No Content` (sem corpo).
 
 ### 5.5 `POST /api/v1/webhooks/:id/rotate-secret` — rotacionar secret
+
+Request: sem corpo; `id` do webhook no path.
 
 Response `200 OK`:
 
@@ -151,6 +157,8 @@ Response `200 OK`:
 A secret anterior permanece válida (aceita na verificação de `X-Signature`) até `previousSecretValidUntil` (grace period de 24h — [ADR-004](./adrs/ADR-004-hmac-sha256-secret-por-endpoint.md)).
 
 ### 5.6 `GET /api/v1/webhooks/:id/deliveries` — histórico de entregas
+
+Request: sem corpo; `id` do webhook no path, `page`/`pageSize` opcionais via query string (padrão: últimas 100).
 
 Response `200 OK` (últimas 100, mais recente primeiro):
 
@@ -182,7 +190,7 @@ Response `200 OK` (últimas 100, mais recente primeiro):
 
 ### 5.7 `POST /api/v1/admin/webhooks/dead-letter/:id/replay` — reprocessar evento em DLQ (ADMIN)
 
-Requer `Authorization: Bearer <jwt de usuário com role ADMIN>`.
+Request: sem corpo; `id` do registro na DLQ no path. Requer `Authorization: Bearer <jwt de usuário com role ADMIN>`.
 
 Response `200 OK`:
 
