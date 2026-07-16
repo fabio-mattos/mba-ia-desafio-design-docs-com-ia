@@ -92,7 +92,7 @@ Response `201 Created`:
   "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "url": "https://api.atlascomercial.com.br/hooks/orders",
   "events": ["PAID", "SHIPPED", "DELIVERED"],
-  "secret": "whsec_8f3e1c2b9a7d4e5f6a1b2c3d4e5f6a7b",
+  "secret": "<secret-exemplo-gerado-no-momento-da-criacao>",
   "active": true,
   "createdAt": "2025-11-03T14:22:10.000Z"
 }
@@ -149,7 +149,7 @@ Response `200 OK`:
 ```json
 {
   "id": "b2a1e9d0-1234-4c56-9abc-1122334455aa",
-  "secret": "whsec_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+  "secret": "<novo-secret-exemplo-gerado-na-rotacao>",
   "previousSecretValidUntil": "2025-11-04T14:22:10.000Z"
 }
 ```
